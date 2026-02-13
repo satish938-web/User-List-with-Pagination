@@ -6,6 +6,10 @@ export const UserList = () => {
   const [users, setusers] = useState([]);
   const [page, setpage] = useState(1);
   const [totalpages, settotalpages] = useState(1);
+  const [limit, setlimit] = useState(10);
+  const [search, setsearch] = useState("");
+  const [loading, setloading] = useState(false);
+  const [error, seterror] = useState("");
 
   const fetusers = async () => {
     try {
@@ -18,21 +22,26 @@ export const UserList = () => {
       settotalpages(res.data.totalUser);
 
     } catch (err) {
-      console.log(err);
+        seterror("something went wrong");
+        console.log(err);
+    }
+    finally{
+        setloading(false);
     }
   };
 
   useEffect(() => {
     fetusers();
-  }, [page]);
+  }, [page,limit,search]);
 
-  // ⭐ create page numbers
+  //  create page numbers
   const pageNumbers = [...Array(totalpages).keys()].map(n => n + 1);
 
   return (
     <div>
 
       <h2>User list</h2>
+      
 
       {users.map((u) => (
         <div key={u._id}>
